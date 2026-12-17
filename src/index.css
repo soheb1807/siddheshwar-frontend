@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF8F0;
+  color: #3E1C0A;
+  overflow-x: hidden;
+  font-family: 'Poppins', system-ui, sans-serif;
+  top: 0px !important;
+}
+
+/* Hide Google Translate top banner bar */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+  display: none !important;
+}
