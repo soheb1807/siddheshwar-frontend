@@ -2,16 +2,16 @@ import React from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Highlights from "./components/Highlights";
+import AboutUs from "./components/AboutUs";
 import MenuSection from "./components/MenuSection";
+import OutletsMap from "./components/OutletsMap";
+import VideoReviews from "./components/VideoReviews";
 import SetupKit from "./components/SetupKit";
 import ProfitCalculator from "./components/ProfitCalculator";
 import ProcessSteps from "./components/ProcessSteps";
-import VideoReviews from "./components/VideoReviews";
-import TeamSection from "./components/TeamSection";
 import EnquiryForm from "./components/EnquiryForm";
-import MobileBottomBar from "./components/MobileBottomBar";
 import Footer from "./components/Footer";
-import AboutUs from "./components/AboutUs";
+import MobileBottomBar from "./components/MobileBottomBar";
 
 export default function App() {
   return (
@@ -19,12 +19,13 @@ export default function App() {
       <Navbar />
       <Hero />
       <Highlights />
-      <MenuSection />
-      <SetupKit />
       <AboutUs />
+      <MenuSection />
+      <OutletsMap />
+      <VideoReviews />
+      <SetupKit />
       <ProfitCalculator />
       <ProcessSteps />
-      <VideoReviews />
       <EnquiryForm />
       <Footer />
       <MobileBottomBar />
