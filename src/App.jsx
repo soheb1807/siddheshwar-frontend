@@ -11,6 +11,7 @@ import TeamSection from "./components/TeamSection";
 import EnquiryForm from "./components/EnquiryForm";
 import MobileBottomBar from "./components/MobileBottomBar";
 import Footer from "./components/Footer";
+import AboutUs from "./components/AboutUs";
 
 export default function App() {
   return (
@@ -20,10 +21,10 @@ export default function App() {
       <Highlights />
       <MenuSection />
       <SetupKit />
+      <AboutUs />
       <ProfitCalculator />
       <ProcessSteps />
       <VideoReviews />
-      <TeamSection />
       <EnquiryForm />
       <Footer />
       <MobileBottomBar />

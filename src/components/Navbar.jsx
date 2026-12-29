@@ -8,11 +8,11 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Benefits", href: "#highlights" },
+    { name: "About Us", href: "#about" },
     { name: "Menu", href: "#menu" },
     { name: "Setup Kit", href: "#setup-kit" },
     { name: "Profit Calc", href: "#calculator" },
     { name: "Reviews", href: "#reviews" },
-    { name: "Team", href: "#team" },
   ];
 
   return (
