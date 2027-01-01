@@ -2,7 +2,15 @@ import React, { useEffect, useMemo, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { MapPin, Search, Navigation, Store, Sparkles } from "lucide-react";
+import {
+  MapPin,
+  Search,
+  Navigation,
+  Store,
+  Sparkles,
+  Hand,
+  Lock,
+} from "lucide-react";
 
 const OUTLETS = [
   { id: 1, name: "Nippani", region: "Belagavi", lat: 16.3982, lng: 74.3827 },
@@ -124,9 +132,33 @@ function MapFlyController({ target }) {
   return null;
 }
 
+function MapTouchController({ isInteractive }) {
+  const map = useMap();
+
+  useEffect(() => {
+    const updateInteraction = () => {
+      const isDesktop = window.innerWidth >= 1024;
+      if (isDesktop || isInteractive) {
+        map.dragging.enable();
+        map.touchZoom.enable();
+      } else {
+        map.dragging.disable();
+        map.touchZoom.disable();
+      }
+    };
+
+    updateInteraction();
+    window.addEventListener("resize", updateInteraction);
+    return () => window.removeEventListener("resize", updateInteraction);
+  }, [isInteractive, map]);
+
+  return null;
+}
+
 export default function OutletsMap() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(OUTLETS[0]);
+  const [isMapInteractive, setIsMapInteractive] = useState(false);
 
   const filteredOutlets = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -236,17 +268,43 @@ export default function OutletsMap() {
           </div>
 
           <div className="lg:col-span-8 rounded-3xl overflow-hidden border border-[#E5A93C]/45 border-b-[5px] border-b-[#3E1C0A]/20 shadow-xl bg-white relative h-[420px] sm:h-[480px] lg:h-[540px]">
+            {/* Mobile Lock/Unlock Button */}
+            <button
+              type="button"
+              onClick={() => setIsMapInteractive((prev) => !prev)}
+              className={`lg:hidden absolute top-3 right-3 z-[500] px-3 py-1.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1.5 border transition-all ${
+                isMapInteractive
+                  ? "bg-[#D9232E] text-white border-[#E5A93C]"
+                  : "bg-[#3E1C0A]/90 text-[#FFF8F0] border-[#E5A93C]/50"
+              }`}
+            >
+              {isMapInteractive ? (
+                <>
+                  <Lock size={13} /> Lock Map
+                </>
+              ) : (
+                <>
+                  <Hand size={13} /> Tap to Move Map
+                </>
+              )}
+            </button>
+
             <MapContainer
               center={[16.1691, 75.5]}
               zoom={7}
               scrollWheelZoom={false}
-              className="w-full h-full z-0"
+              dragging={false}
+              touchZoom={false}
+              className={`w-full h-full z-0 ${
+                !isMapInteractive ? "touch-pan-y lg:touch-auto" : ""
+              }`}
             >
               <TileLayer
                 attribution="&copy; OpenStreetMap contributors"
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
               <MapFlyController target={selected} />
+              <MapTouchController isInteractive={isMapInteractive} />
 
               {OUTLETS.map((outlet) => {
                 const isActive = selected?.id === outlet.id;

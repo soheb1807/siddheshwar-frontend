@@ -28,7 +28,7 @@ const PACKAGES = [
     id: "starter",
     shortName: "Starter",
     name: "Starter Kiosk Model",
-    price: "₹2,50,000",
+    price: "₹1,50,000",
     badge: "Budget Friendly",
     icon: Store,
     space: "100 – 150 sq. ft.",
